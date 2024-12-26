@@ -15,7 +15,9 @@ En continuant sur la piste des noms, un ping sur une adresse IP extérieure au l
 
 ## Description du problème 
 Puisqu'on sait que le problème vient de notre DNS, le problème est sans doute caché dans le fichier de configuration de ce service et en effet: 
+
 ![Capture d’écran du 2024-12-26 04-37-15](https://github.com/user-attachments/assets/c258426f-1a87-46a5-a000-77865eab9979)
+
 Le problème est donc dans la machine _**resolver**_ dans `/etc/bind/named.conf`.
 Dans la section `allow-recursion` des options, on peut voir que l'adresse est mal configurée puisqu'elle est de `192.168.1.0/24` alors que notre réseau interne est de `192.168.0.0/24`. Impossible donc que le DNS fasse son travail dans le bon réseau.
 
