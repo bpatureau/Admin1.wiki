@@ -58,3 +58,33 @@ Dans la machine _**SOA**_, le fichier `/etc/bind/named.conf` est la cause du pro
 Afin de permettre à toutes les machines de contacter le SOA, il suffit de changer sa configuration pour mettre `any` au lieu de `127.0.0.1` dans le `listen-on`.
 
 ![Capture d’écran du 2024-12-26 05-24-07](https://github.com/user-attachments/assets/f446afc7-171b-47d9-a05d-c6b983dec8ae)
+
+# Situation 3
+
+## Identification du problème
+Lorsqu'on `ping` sur www.woodytoys.lab depuis _**directeur**_, on a une erreur.
+
+![Capture d’écran du 2024-12-26 05-34-08](https://github.com/user-attachments/assets/7567ed40-7127-4528-ac97-83f4aa2fd236)
+
+
+## Collecte des symptômes
+
+Le ping précédent, vu depuis wireshark, ressemble à ceci
+
+![Capture d’écran du 2024-12-26 05-36-24](https://github.com/user-attachments/assets/e2148b1d-f398-430a-8a27-31a43a96d960)
+
+Les infos sur le coté droit nous informent que il n'existe pas le nom www.woodytoys.lab dans la configuration du resolver.
+
+## Description du problème 
+
+Le fichier de configuration du _**resolver**_, /etc/bind/named.conf n'est pas entièrement configuré, il manque 2 zones dans son fichier: la zone `www.woodytoys.lab` et la zone `0.168.192.in-addr.arpa`.
+
+![Capture d’écran du 2024-12-26 05-39-19](https://github.com/user-attachments/assets/1e6d5130-03ed-4708-b70e-e6587c2fface)
+
+## Proposition de solution 
+
+Terminer la configuration du **_resolver_** en ajoutant les zones manquantes réglera le problème.
+
+![Capture d’écran du 2024-12-26 05-45-39](https://github.com/user-attachments/assets/c160adfc-bd33-41b8-859a-9cea331cc387)
+
+
