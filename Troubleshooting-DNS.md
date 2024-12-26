@@ -47,9 +47,6 @@ dig nous renvoie `SERVER: 127.0.0.1` indique que la machine accède à cette inf
 ![Capture d’écran du 2024-12-26 05-13-54](https://github.com/user-attachments/assets/2a5b74b6-2f55-40c6-8059-1af01ad20bcb)
 Le SOA est donc responsable des problèmes rencontrés.
 
-
-![Capture d’écran du 2024-12-26 05-06-33](https://github.com/user-attachments/assets/b4e38312-bf46-4aa4-8eee-6da0ef47961d)
-
 ## Description du problème 
 
 Dans la machine _**SOA**_, le fichier `/etc/bind/named.conf` est la cause du problème. En effet, l'option `listen-on` est configurée sur 127.0.0.1. Cette configuration ne permet pas aux machines du réseau de contacter le SOA.
@@ -59,4 +56,5 @@ Dans la machine _**SOA**_, le fichier `/etc/bind/named.conf` est la cause du pro
 ## Proposition de solution 
 
 Afin de permettre à toutes les machines de contacter le SOA, il suffit de changer sa configuration pour mettre `any` au lieu de `127.0.0.1` dans le `listen-on`.
+
 ![Capture d’écran du 2024-12-26 05-24-07](https://github.com/user-attachments/assets/f446afc7-171b-47d9-a05d-c6b983dec8ae)
