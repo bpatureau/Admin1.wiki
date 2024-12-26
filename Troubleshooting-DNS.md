@@ -23,7 +23,9 @@ Dans la section `allow-recursion` des options, on peut voir que l'adresse est ma
 
 ## Proposition de solution 
 La solution la plus simple a ce problème est donc de changer l'adresse erronée afin qu'elle soit celle de notre réseau interne et donc de passer de `192.168.1.0/24` à `192.168.0.0/24`. Il faut ensuite relancer DNS pour appliquer les modifications apportées.
+
 ![Capture d’écran du 2024-12-26 04-46-45](https://github.com/user-attachments/assets/80f93631-524d-458d-8267-f3cc9d89557a)
 
 Une fois cela fait, le pc du directeur doit pouvoir ping www.google.com sans problème pour pouvoir considérer le problème comme réglé, comme ceci: 
+
 ![Capture d’écran du 2024-12-26 04-48-15](https://github.com/user-attachments/assets/c13ad139-5ac1-44d8-b386-a427a32d0bb2)
