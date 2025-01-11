@@ -64,7 +64,16 @@ En utilisant la même commande mais depuis le _**SOA**_, on obtient bel et bien 
 dig nous renvoie `SERVER: 127.0.0.1` indique que la machine accède à cette information en local.
 
 ![Capture d’écran du 2024-12-26 05-13-54](https://github.com/user-attachments/assets/2a5b74b6-2f55-40c6-8059-1af01ad20bcb)
+
 Le SOA est donc responsable des problèmes rencontrés.
+
+Wireshark nous indique que le SOA envoie une réponse à la query se qui veut dire qu'il est joignable.
+
+![Capture d’écran 2025-01-11 132850](https://github.com/user-attachments/assets/57457d3c-dabf-4fbe-a94b-0e0c4fe9a011)
+
+Enfin, un netstat -nltpu sur le SOA nous permet de trouver le problème, l'ensemble des adresses écoutées sont en 127.0.0.1 et donc aucun sur notre réseau local (192.168.0.0). Le problème vient donc de la configuration du `listen-on` de notre SOA
+
+![Capture d’écran 2025-01-11 133035](https://github.com/user-attachments/assets/46fad070-6a21-4909-a985-cb5ddfdf672e)
 
 ## Description du problème 
 
