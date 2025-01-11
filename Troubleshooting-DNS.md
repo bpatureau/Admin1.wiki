@@ -100,7 +100,9 @@ Puis-ce que la réponse à notre ping indique un éventuel problème de nom, reg
 
 ![Capture d’écran du 2024-12-26 05-36-24](https://github.com/user-attachments/assets/e2148b1d-f398-430a-8a27-31a43a96d960)
 
-Les infos sur le coté droit nous informent que il n'existe pas le nom www.woodytoys.lab dans la configuration du resolver.
+Les infos sur le coté droit nous informent que il n'existe pas le nom www.woodytoys.lab dans la configuration du resolver. Un `dig @192.168.0.2 www.woodytoys.lab` nous permet de le confirmer car aucune adresse ip n'est renvoyé pour www.woodytoys.lab. 
+
+![Capture d’écran 2025-01-11 142140](https://github.com/user-attachments/assets/43a4bf4b-e8de-4ff2-8433-564291e1c959)
 
 ## Description du problème 
 
