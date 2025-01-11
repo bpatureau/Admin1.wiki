@@ -16,8 +16,24 @@ En continuant sur la piste des noms, un ping sur une adresse IP extérieure au l
 
 ![Capture d’écran du 2024-12-26 04-27-54](https://github.com/user-attachments/assets/afce9b37-82ba-4868-957f-0bfd3be81bcc)
 
+En regardant les traces wireshark d'un ping vers google depuis directeur et en plaçant notre écoute sur le lien vers le Resolver, on constate que le resolver refuse les requêtes de l'ordinateur ce qui veut dire que le problème est définitivement dans le DNS et sa configuration. Il ne reste plus qu'a savoir où dans sa configuration
+
+![Capture d’écran 2025-01-11 130221](https://github.com/user-attachments/assets/7c620da7-fb3b-43db-a8c6-6d27ba296241)
+
+Malheureusement, en ouvrant le fichier named.conf pour voir où se situe les fichiers de log du système, on constate que la configuration des logs n'a pas été faite. On crée donc la configuration afin d'avoir un outil supplémentaire dans la résolution du cas.
+
+![Capture d’écran 2025-01-11 131140](https://github.com/user-attachments/assets/fe9cd9e9-fc84-47ff-aebb-6575922efb09)
+
+Les logs sont les suivants, le premier pour query et le second pour misc:
+
+![Capture d’écran 2025-01-11 131622](https://github.com/user-attachments/assets/3ba8aee7-ca9f-4b4b-bb55-a35347d2737a)
+
+![Capture d’écran 2025-01-11 131822](https://github.com/user-attachments/assets/c8a1fff0-5ddf-44ff-ad1f-4ab25af17ea6)
+
+Ces logs nous permettent de savoir que les requêtes sont reçues et traitées par le server mais elles sont refusées et la cause est liées au `allow-query-cache` ce qui veux dire que la machine qui envoie la requête n'a pas l'autorisation d'avoir une réponse.
+
 ## Description du problème 
-Puisqu'on sait que le problème vient de notre DNS, le problème est sans doute caché dans le fichier de configuration de ce service et en effet: 
+Puisqu'on sait que le problème vient de notre DNS et plus précisément de la façon dont on défini les machines autorisées à communiquer avec notre resolver, le problème est caché dans le fichier de configuration de ce service et en effet: 
 
 ![Capture d’écran du 2024-12-26 04-37-15](https://github.com/user-attachments/assets/c258426f-1a87-46a5-a000-77865eab9979)
 
