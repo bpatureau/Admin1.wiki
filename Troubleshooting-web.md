@@ -16,8 +16,15 @@ Cependant, lorsqu'on fait de même pour `blog.woodytoys.lab`, on tombe aussi sur
 Les links précédents permettent déja de conclure plusieurs choses: 
 1. La connexion entre les machines est fonctionnelle puisque nous reçevons une réponse.
 2. La page www.woodytoys.lab renvoie la bonne page, elle. Le problème vient donc de la configuration de blog plutot qu'un problème plus général.
+3. La page www.woodytoys.lab est envoyée même quand on demande spécifiquement blog.woodytoys.lab.
 
-Si on cible spécifiquement le port 8000 dans notre `links` vers blog, on tombe sur le bon site cependant.
+Le problème vient donc du serveur web et de sa configuration.
+
+Un apache2ctl -S pour vérifier la configuration du server web nous révèle que blog.woodytoys.lab écoute en fait sur le port 8000.
+
+![Capture d’écran 2025-01-11 141148](https://github.com/user-attachments/assets/c7d29533-adca-4030-ac12-9ec0750171c6)
+
+Si on cible spécifiquement le port 8000 dans notre `links` vers blog, on tombe donc sur le bon site.
 
 ![Capture d’écran du 2024-12-26 06-08-20](https://github.com/user-attachments/assets/a9215132-609d-475a-ae61-bf5f4e4dd358)
 ![Capture d’écran du 2024-12-26 06-09-06](https://github.com/user-attachments/assets/8f9fa233-da4d-4ee5-ada9-5317e9af31ec)
