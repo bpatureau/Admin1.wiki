@@ -3,11 +3,13 @@
 # Situation 1
 ## Identification du problème
 Le directeur se plaint de problèmes de connexion internet ou d'accès aux services de l'entreprise. En l'occurence, le directeur ne peut pas accéder à internet
+
 ![Capture d’écran du 2024-12-26 04-16-47](https://github.com/user-attachments/assets/423c3ce7-8d46-4131-9e94-617e084d5241)
 
 ## Collecte des symptômes
 
 En faisant un ping depuis la machine du directeur et de l'atelier vers google, on se rends compte que un problème semble survenir de la resolution des noms.
+
 ![Capture d’écran du 2024-12-26 04-16-47](https://github.com/user-attachments/assets/423c3ce7-8d46-4131-9e94-617e084d5241)
 
 En continuant sur la piste des noms, un ping sur une adresse IP extérieure au lieu d'un nom fonctionne ce qui confirme le fait que le problème soit lié au DNS.
