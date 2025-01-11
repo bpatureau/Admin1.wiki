@@ -96,8 +96,7 @@ Lorsqu'on `ping` sur www.woodytoys.lab depuis _**directeur**_, on a une erreur.
 
 
 ## Collecte des symptômes
-
-Le ping précédent, vu depuis wireshark, ressemble à ceci
+Puis-ce que la réponse à notre ping indique un éventuel problème de nom, regardons la trace wireshark de ce ping sur la route vers le resolver. Le ping précédent, vu depuis wireshark, ressemble à ceci
 
 ![Capture d’écran du 2024-12-26 05-36-24](https://github.com/user-attachments/assets/e2148b1d-f398-430a-8a27-31a43a96d960)
 
