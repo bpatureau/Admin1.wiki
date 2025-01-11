@@ -11,6 +11,7 @@ En faisant un ping depuis la machine du directeur et de l'atelier vers google, o
 ![Capture d’écran du 2024-12-26 04-16-47](https://github.com/user-attachments/assets/423c3ce7-8d46-4131-9e94-617e084d5241)
 
 En continuant sur la piste des noms, un ping sur une adresse IP extérieure au lieu d'un nom fonctionne ce qui confirme le fait que le problème soit lié au DNS.
+
 ![Capture d’écran du 2024-12-26 04-27-54](https://github.com/user-attachments/assets/afce9b37-82ba-4868-957f-0bfd3be81bcc)
 
 ## Description du problème 
